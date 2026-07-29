@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreUserRequest;
 use App\Models\Project;
 use App\Models\ProjectUser;
 use Illuminate\Http\Request;
@@ -21,13 +22,11 @@ class ProjectController extends Controller
         return view('projects.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreUserRequest $request)
     {
-        $request->validate([
-            'id_project'   => 'required|unique:projects,id_project',
-            'nama_project' => 'required',
-            'deadline'     => 'required|date',
-        ]);
+        $validated = $request->validated();
+
+        // $user = User::create($validated);
 
         Project::create([
             'id_project'   => $request->id_project,
